@@ -225,7 +225,7 @@ func NewEmissaryCommand() *cobra.Command {
 }
 
 func startCommand(name string, args []string, template *wfv1.Template) (*exec.Cmd, func(), error) {
-	command := exec.Command(name, args...)
+	command := exec.Command(filepath.Clean(name), args...)
 	command.Env = os.Environ()
 
 	var closer = func() {}
